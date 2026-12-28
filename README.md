@@ -1,5 +1,6 @@
 # SR-56 Simulator
 
+[![Release](https://img.shields.io/github/v/release/kreaton/SR56)](https://github.com/kreaton/SR56/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Windows, Mac and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Mac%20%7C%20Linux-lightgrey)
 ![.NET 10](https://img.shields.io/badge/.NET-10-lightgrey)
@@ -8,11 +9,13 @@
 
 ⭐ If the SR-56 Simulator earns a place on your machine, [star it on GitHub](https://github.com/kreaton/SR56) — it's free, made by one developer, and stars are how other people find it. I'd also be grateful if you <a href="https://www.buymeacoffee.com/phejndorf"><img src="https://img.shields.io/badge/buy%20me%20a%20coffee-FFDD00?style=flat&logo=buymeacoffee&logoColor=black" alt="buy me a coffee ☕" align="top"></a> to show your appreciation.
 
+⬇️ **[Download for Windows](https://github.com/kreaton/SR56/releases/latest/download/Sr56-win-Setup.exe)** · **Download for Mac: [Apple processor](https://github.com/kreaton/SR56/releases/latest/download/Sr56-osx-arm64-Setup.pkg), [Intel](https://github.com/kreaton/SR56/releases/latest/download/Sr56-osx-x64-Setup.pkg)** · **[Download for Linux](https://github.com/kreaton/SR56/releases/latest/download/Sr56.AppImage)** · [How to install](#install) · [Build it yourself](#build-it-yourself) · [HOWTO guide](HOWTO.md)
+
+⚠️ **The downloads are not code-signed. Read the [security warning](#install) before you install.**
+
 **The 1976 programmable calculator, on your desktop.**
 
 A simulator of the Texas Instruments SR-56: every key and second function, the red display that flashes on errors, and 100 program steps to fill. Programs are saved as text files you can read and edit.
-
-[HOWTO guide](HOWTO.md) · [Build it yourself](#build-it-yourself)
 
 ![The simulator after stepping through the sphere example](images/screenshot.png)
 
@@ -25,15 +28,94 @@ A simulator of the Texas Instruments SR-56: every key and second function, the r
 - **Eight examples**, including triangle area, sphere, loan payment and compound interest
 - **A guide** to every key, also in the app with F1
 
-## Build it yourself
+## Install
 
-You need [Git](https://git-scm.com/downloads) and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The commands are the same on Windows, Mac and Linux:
+> [!CAUTION]
+> ## ⚠️ Security warning: installing unsigned programs is a risk
+>
+> **A program you install can do anything you can do on your computer**: read, change or delete your files, and send them to others. Your system's warnings are there to protect you. Don't make a habit of clicking past them.
+>
+> **These downloads are not code-signed.** Windows, macOS and Linux can't confirm who made them or that nobody has changed them. The warnings you will see are the same ones you would get for a harmful program.
+>
+> - **Only download from [this project's releases](https://github.com/kreaton/SR56/releases/latest)**, never from another site, an email or a message.
+> - **Check the file.** The release page shows a **sha256** value next to each file. Compare it with your copy: `Get-FileHash <file>` in PowerShell, `shasum -a 256 <file>` on a Mac, `sha256sum <file>` on Linux. If they differ, delete the file.
+> - **Never turn off** SmartScreen, Gatekeeper or your antivirus to install this or any other program.
+> - **On a work computer**, ask your IT department first.
+> - **If you're in doubt, don't install it.** You can read the source code and [build it yourself](#build-it-yourself) instead.
+
+### How the code is checked
+
+The source code on `main` is scanned with [CodeQL](https://codeql.github.com), GitHub's free security scanner, once a week and normally each time it changes. It reads the code without running it, and looks for known kinds of security mistakes, such as unsafe handling of files and input, weak encryption or passwords left in the code. It also scans the GitHub workflows that start the release builds, but not the build scripts they run. You can see [every scan](https://github.com/kreaton/SR56/actions/workflows/codeql.yml) and [its settings](.github/workflows/codeql.yml).
+
+What that tells you about the risk of installing:
+
+- **It lowers the risk of common programming mistakes** that a harmful file could take advantage of.
+- **It doesn't prove the program is safe.** CodeQL looks for mistakes, not bad intentions. It isn't an antivirus, and it can miss things.
+- **It checks the source code, not the file you download**, and not the code inside the libraries the program uses. It runs alongside the release build, so a release doesn't wait for the result.
+- **A green check mark means that the scan finished**, not that it found nothing. GitHub shows the findings only to the project's developers.
+
+So count it as one good sign, not a guarantee. You still have to decide whether you trust this project, and the advice above still applies.
+
+### Windows
+
+**[Download the installer](https://github.com/kreaton/SR56/releases/latest/download/Sr56-win-Setup.exe)** and run it. If your PC doesn't have the .NET 10 Desktop Runtime yet, the installer adds it.
+
+Expect these warnings, because the installer isn't signed and not many people have downloaded it yet:
+
+1. **The browser** may hold the download back. In Edge, point at the file in the Downloads panel, click **⋯** and choose **Keep**, then **Show more** and **Keep anyway**.
+2. **"Windows protected your PC"** may appear when you start the installer. Click **More info**, then **Run anyway**.
+
+The [illustrated install guide](https://kreaton.github.io/WindowsApps/#install) shows each step, and also covers [other blockers](https://kreaton.github.io/WindowsApps/#blocked) such as Smart App Control, antivirus and work PCs.
+
+### Mac
+
+Download the installer for your Mac. **Apple menu > About This Mac** shows which processor it has:
+
+- **[Apple processor](https://github.com/kreaton/SR56/releases/latest/download/Sr56-osx-arm64-Setup.pkg)** (M1 or newer)
+- **[Intel processor](https://github.com/kreaton/SR56/releases/latest/download/Sr56-osx-x64-Setup.pkg)**
+
+.NET is included. macOS stops the installer the first time, because it isn't signed with an Apple certificate:
+
+1. Open the downloaded file. macOS says it can't verify it. Click **Done**, not Move to Trash.
+2. Open **System Settings > Privacy & Security**, scroll down to the message about the file and click **Open Anyway**.
+3. Confirm with your password or Touch ID, and follow the installer.
+
+Or remove the mark that macOS puts on downloaded files, in Terminal, and then open the installer (for Intel, write `x64` instead of `arm64`):
+
+```bash
+xattr -d com.apple.quarantine ~/Downloads/Sr56-osx-arm64-Setup.pkg
+```
+
+A Mac managed by a company or school may not allow this. Mac support is new: it has been tested on GitHub's build machines, both Intel and Apple processor, not yet on a Mac in daily use. If you try it, please [report how it goes](https://github.com/kreaton/SR56/issues).
+
+### Linux
+
+**[Download the AppImage](https://github.com/kreaton/SR56/releases/latest/download/Sr56.AppImage)**, a single file for 64-bit Intel and AMD PCs that includes .NET. There is nothing to install and no signing warning, but Linux doesn't run a downloaded file until you make it executable with `chmod +x`. In a terminal:
+
+```bash
+mkdir -p ~/Applications
+mv ~/Downloads/Sr56.AppImage ~/Applications/
+chmod +x ~/Applications/Sr56.AppImage
+~/Applications/Sr56.AppImage
+```
+
+You only need the last line the next time. Without a terminal: right-click the file, open **Properties** and allow it to run as a program.
+
+It has to stay in a folder you can write to, so it can update itself. Linux support is new: the package is built and the calculator is tested on GitHub's Linux machines, but the window has not been tried on a Linux desktop yet. If you try it, please [report how it goes](https://github.com/kreaton/SR56/issues).
+
+### Build it yourself
+
+You don't have to trust the finished downloads. All the source code is here. You need [Git](https://git-scm.com/downloads) and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). The commands are the same on Windows, Mac and Linux:
 
 ```bash
 git clone https://github.com/kreaton/SR56.git
 cd SR56
 dotnet run --project Sr56.App
 ```
+
+### Updates
+
+**You only need to install it once: the installed app updates itself.** It checks for a newer version each time it starts, downloads it in the background and installs it when you close the app.
 
 ## Good to know
 
@@ -78,6 +160,10 @@ dotnet tool install -g vpk --version 1.3.39-g8d2844f
 ```
 
 The repository must stay public, because the update check reads its releases without logging in. The first release is 1.0.0; local builds have the same number. The .NET SDK adds the git commit, and [`Directory.Build.props`](Directory.Build.props) stamps the build time.
+
+## Changelog
+
+See [CHANGELOG.md](https://github.com/kreaton/SR56/blob/changelog/CHANGELOG.md) for what changed in each release. It is rebuilt from the commit history after every release (`.github/workflows/changelog.yml`).
 
 ## License & Authorship
 
