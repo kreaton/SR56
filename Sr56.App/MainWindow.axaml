@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Sr56.App.MainWindow" Title="SR-56 Simulator" Icon="avares://Sr56/Assets/app.png"
+        Width="780" Height="860" MinWidth="320" MinHeight="480" Background="#24272D" Focusable="True">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_File">
+        <MenuItem x:Name="NewItem" Header="_New program" Click="OnNew" />
+        <MenuItem x:Name="OpenItem" Header="_Open program…" Click="OnOpen" />
+        <MenuItem x:Name="SamplesItem" Header="Open _example" />
+        <Separator />
+        <MenuItem x:Name="SaveItem" Header="_Save program" Click="OnSave" />
+        <MenuItem x:Name="SaveAsItem" Header="Save program _as…" Click="OnSaveAs" />
+        <Separator />
+        <MenuItem Header="E_xit" Click="OnExit" />
+      </MenuItem>
+      <MenuItem Header="_Edit">
+        <MenuItem x:Name="CopyItem" Header="_Copy display" Click="OnCopy" />
+      </MenuItem>
+      <MenuItem Header="_View">
+        <MenuItem x:Name="PanelItem" Header="_Program, registers and printer" ToggleType="CheckBox" IsChecked="True" Click="OnPanel" />
+        <Separator />
+        <MenuItem x:Name="FastItem" Header="_Fast programs" ToggleType="Radio" GroupName="speed" IsChecked="True" />
+        <MenuItem x:Name="SlowItem" Header="_Slow programs (20 steps a second)" ToggleType="Radio" GroupName="speed" />
+      </MenuItem>
+      <MenuItem Header="_Help">
+        <MenuItem x:Name="GuideItem" Header="_How-to guide" Click="OnGuide" />
+        <Separator />
+        <MenuItem Header="_About SR-56 Simulator" Click="OnAbout" />
+      </MenuItem>
+    </Menu>
+    <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="12,4,12,6" FontSize="12" Foreground="#B8BCC4" />
+    <Grid x:Name="Body" ColumnDefinitions="*,300">
+      <Viewbox x:Name="Face" Margin="4" />
+      <TabControl x:Name="Panel" Grid.Column="1" Margin="0,0,8,4">
+        <TabControl.Styles>
+          <Style Selector="TabItem">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="MinHeight" Value="34" />
+          </Style>
+        </TabControl.Styles>
+        <TabItem Header="Program">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Notes (saved with the program)" FontSize="12" Foreground="#B8BCC4" Margin="0,0,0,4" />
+            <TextBox x:Name="Notes" DockPanel.Dock="Top" AcceptsReturn="True" TextWrapping="Wrap" Height="120" FontSize="12" Margin="0,0,0,8" />
+            <ScrollViewer x:Name="ProgramScroll"><StackPanel x:Name="ProgramRows" /></ScrollViewer>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="Registers">
+          <StackPanel x:Name="RegisterRows" />
+        </TabItem>
+        <TabItem x:Name="PrinterTab" Header="Printer">
+          <DockPanel>
+            <Button DockPanel.Dock="Bottom" Content="Tear off" Click="OnTearOff" Margin="0,8,0,0" />
+            <Border Background="#F4F1E6" CornerRadius="2">
+              <ScrollViewer x:Name="TapeScroll">
+                <SelectableTextBlock x:Name="Tape" Foreground="#2A2A60" FontSize="14" Margin="12" TextAlignment="Right" />
+              </ScrollViewer>
+            </Border>
+          </DockPanel>
+        </TabItem>
+      </TabControl>
+    </Grid>
+  </DockPanel>
+</Window>

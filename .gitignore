@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+publish/
+publish-linux/
+Releases/
+TestResults/
+publish-osx-*/

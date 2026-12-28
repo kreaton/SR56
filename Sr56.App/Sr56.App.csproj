@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>Sr56</AssemblyName>
+    <RootNamespace>Sr56.App</RootNamespace>
+    <AssemblyTitle>SR-56 Simulator</AssemblyTitle>
+    <Product>SR-56 Simulator</Product>
+    <Description>A simulator of the Texas Instruments SR-56 programmable calculator.</Description>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <ProjectReference Include="../Sr56.Core/Sr56.Core.csproj" />
+    <!-- Keep this version in step with the vpk tool in .github/workflows/release.yml. -->
+    <PackageReference Include="Velopack" Version="1.3.39-g8d2844f" />
+    <AvaloniaResource Include="Assets/app.png;Assets/bmc-button.png" />
+    <None Include="../LICENSE;../THIRD-PARTY-NOTICES.md" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <AvaloniaResource Include="../HOWTO.md" Link="HOWTO.md" />
+    <AvaloniaResource Include="../samples/*.txt" Link="samples/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

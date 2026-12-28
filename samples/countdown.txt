@@ -1,0 +1,17 @@
+# SR-56 program
+# Counts down from n to 0.
+# Use: RST, key in n, R/S.
+# Registers: 0 = counter.
+
+# Loc Code Key
+00  33   STO
+01  00   0
+02  34   RCL
+03  00   0
+04  59   *pause
+05  27   *dsz
+06  00   0
+07  02   2
+08  00   0
+09  41   R/S
+10  42   RST

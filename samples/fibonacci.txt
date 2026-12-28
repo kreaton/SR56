@@ -1,0 +1,18 @@
+# SR-56 program
+# Fibonacci numbers, one after the other.
+# Use: RST R/S. Each number shows for half a second; R/S stops.
+# Registers: 1 = previous number.
+
+# Loc Code Key
+00  00   0
+01  33   STO
+02  01   1
+03  01   1
+04  59   *pause
+05  84   +
+06  39   *EXC
+07  01   1
+08  94   =
+09  22   GTO
+10  00   0
+11  04   4

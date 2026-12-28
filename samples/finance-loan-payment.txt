@@ -1,0 +1,63 @@
+# SR-56 program
+# Finance: monthly payment on a loan with fixed interest.
+# Use: RST, amount R/S, yearly interest in percent R/S, years R/S
+# gives the monthly payment, and R/S the total interest paid.
+# Example: 200000, 6, 30 gives 1199.10 and 231676.38.
+# The interest must be above 0. Amounts show two decimals;
+# INV 2nd fix shows all of them again.
+# Registers: 1 = amount, 2 = monthly rate, 3 = months, 4 = payment.
+
+# Loc Code Key
+00  49   *fix
+01  02   2
+02  33   STO
+03  01   1
+04  41   R/S
+05  54   /
+06  01   1
+07  02   2
+08  00   0
+09  00   0
+10  94   =
+11  33   STO
+12  02   2
+13  41   R/S
+14  64   x
+15  01   1
+16  02   2
+17  94   =
+18  33   STO
+19  03   3
+20  34   RCL
+21  01   1
+22  64   x
+23  34   RCL
+24  02   2
+25  54   /
+26  52   (
+27  01   1
+28  74   -
+29  52   (
+30  01   1
+31  84   +
+32  34   RCL
+33  02   2
+34  53   )
+35  45   y^x
+36  34   RCL
+37  03   3
+38  93   +/-
+39  53   )
+40  94   =
+41  33   STO
+42  04   4
+43  41   R/S
+44  64   x
+45  34   RCL
+46  03   3
+47  74   -
+48  34   RCL
+49  01   1
+50  94   =
+51  41   R/S
+52  42   RST

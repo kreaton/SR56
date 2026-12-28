@@ -1,0 +1,42 @@
+# SR-56 program
+# Finance: growth of a deposit with yearly compound interest.
+# Use: RST, deposit R/S, yearly interest in percent R/S, years R/S
+# gives the final value, and R/S the interest earned.
+# Example: 1000, 5, 10 gives 1628.89 and 628.89.
+# Amounts show two decimals; INV 2nd fix shows all of them again.
+# Registers: 1 = deposit, 2 = yearly growth factor, 3 = years.
+
+# Loc Code Key
+00  49   *fix
+01  02   2
+02  33   STO
+03  01   1
+04  41   R/S
+05  54   /
+06  01   1
+07  00   0
+08  00   0
+09  84   +
+10  01   1
+11  94   =
+12  33   STO
+13  02   2
+14  41   R/S
+15  33   STO
+16  03   3
+17  34   RCL
+18  02   2
+19  45   y^x
+20  34   RCL
+21  03   3
+22  64   x
+23  34   RCL
+24  01   1
+25  94   =
+26  41   R/S
+27  74   -
+28  34   RCL
+29  01   1
+30  94   =
+31  41   R/S
+32  42   RST

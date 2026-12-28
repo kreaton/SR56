@@ -1,0 +1,29 @@
+# SR-56 program
+# Geometry: volume and surface area of a sphere.
+# Use: RST, radius R/S gives the volume, R/S the surface area.
+# Example: 2 gives 33.51032164 and 50.26548246.
+# Registers: 1 = radius.
+
+# Loc Code Key
+00  33   STO
+01  01   1
+02  45   y^x
+03  03   3
+04  64   x
+05  04   4
+06  54   /
+07  03   3
+08  64   x
+09  69   *pi
+10  94   =
+11  41   R/S
+12  34   RCL
+13  01   1
+14  43   x^2
+15  64   x
+16  04   4
+17  64   x
+18  69   *pi
+19  94   =
+20  41   R/S
+21  42   RST

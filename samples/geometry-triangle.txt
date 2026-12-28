@@ -1,0 +1,56 @@
+# SR-56 program
+# Geometry: area of a triangle from its three sides (Heron's formula).
+# Use: RST, a R/S, b R/S, c R/S gives the area.
+# Example: 3, 4, 5 gives 6.
+# A flashing display means the sides cannot form a triangle.
+# Registers: 1 = a, 2 = b, 3 = c, 4 = half the perimeter.
+
+# Loc Code Key
+00  33   STO
+01  01   1
+02  41   R/S
+03  33   STO
+04  02   2
+05  41   R/S
+06  33   STO
+07  03   3
+08  84   +
+09  34   RCL
+10  01   1
+11  84   +
+12  34   RCL
+13  02   2
+14  94   =
+15  54   /
+16  02   2
+17  94   =
+18  33   STO
+19  04   4
+20  64   x
+21  52   (
+22  34   RCL
+23  04   4
+24  74   -
+25  34   RCL
+26  01   1
+27  53   )
+28  64   x
+29  52   (
+30  34   RCL
+31  04   4
+32  74   -
+33  34   RCL
+34  02   2
+35  53   )
+36  64   x
+37  52   (
+38  34   RCL
+39  04   4
+40  74   -
+41  34   RCL
+42  03   3
+43  53   )
+44  94   =
+45  48   *sqrt
+46  41   R/S
+47  42   RST

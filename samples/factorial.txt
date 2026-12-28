@@ -1,0 +1,26 @@
+# SR-56 program
+# Factorial n! for n = 0 to 69.
+# Use: RST, key in n, R/S. The answer is displayed.
+# Registers: 0 = counter, 1 = product.
+
+# Loc Code Key
+00  33   STO
+01  00   0
+02  56   *CP
+03  01   1
+04  33   STO
+05  01   1
+06  34   RCL
+07  00   0
+08  37   *x=t
+09  01   1
+10  06   6
+11  30   *PROD
+12  01   1
+13  27   *dsz
+14  00   0
+15  06   6
+16  34   RCL
+17  01   1
+18  41   R/S
+19  42   RST

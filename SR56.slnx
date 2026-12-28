@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Sr56.App/Sr56.App.csproj" />
+  <Project Path="Sr56.Core/Sr56.Core.csproj" />
+  <Project Path="Sr56.Tests/Sr56.Tests.csproj" />
+</Solution>
